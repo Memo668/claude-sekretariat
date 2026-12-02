@@ -1,0 +1,7 @@
+.DS_Store
+node_modules/
+pro/app/dist/
+pro/app/laufzeit/
+pro/ampel/.claude-plugin/types/
+sekretariat.konfig
+*.bak*

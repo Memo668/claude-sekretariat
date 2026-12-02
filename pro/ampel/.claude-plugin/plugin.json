@@ -1,0 +1,6 @@
+{
+  "name": "sekretariat-ampel",
+  "version": "0.3.0",
+  "description": "Ampel für das Sekretariat: Kopfzeile mit Tagesform, Heute, Unterschriftenmappe, Lagebericht und Strahl in einem Bereich neben dem Chat",
+  "types": "./types/index.d.ts"
+}
