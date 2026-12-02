@@ -43,7 +43,7 @@ pfad() {  # ~ am Anfang auflösen, abschließenden / entfernen
 }
 
 [[ "$(uname)" == "Darwin" ]] || fehler "Das Sekretariat läuft nur auf einem Mac."
-[[ -f "$HIER/skill/SKILL.md" ]] || fehler "Bitte install.sh aus dem Ordner sekretariat-vorlage starten."
+[[ -f "$HIER/skill/SKILL.md" ]] || fehler "Bitte install.sh aus dem heruntergeladenen Ordner starten (dort, wo auch skill/ liegt)."
 
 print -r -- ""
 print -r -- "Sekretariat einrichten"

@@ -4,13 +4,15 @@ Ein persönliches Sekretariat in der Claude-Desktop-App. Eine einzige Claude-Cod
 
 Alles steht als einfache Textdateien in einem Ordner deiner Wahl, zum Beispiel in deinem Obsidian-Vault.
 
+**Auf Wunsch mit eigener Mac-App:** „Sekretariat“ läuft dann als eigenes Programm im Dock. Es zeigt dir auf einen Blick, was auf deine Entscheidung wartet, deinen Plan für heute, Fristen und Termine der nächsten 14 Tage und ein Gespräch mit dem Sekretariat. Du kannst tippen oder einsprechen. Am iPhone öffnest du dieselbe App in der Claude-App. Wie das geht, steht unten in [Schritt 8](#schritt-8-optional-eigene-mac-app-sekretariat).
+
 ## Was du bekommst
 
 | Stufe | Was dazukommt | Aufwand |
 |---|---|---|
 | **Basis** | Skill und Dateien: Rücksprache, Wiedervorlage, Lernbuch, Arbeitsweise. Apple-Erinnerungen als To-do-Liste. | 10 Minuten |
 | **Plus** | Ein Bote schaut stündlich von 8 bis 20 Uhr in deine Sitzungen, in Gmail und in den Kalender und weckt das Sekretariat nur, wenn es etwas Neues gibt. | 10 Minuten |
-| **Pro** | Ampel neben dem Chat, eigene Mac-App „Sekretariat“ (auch am iPhone) und ein Sofort-Dienst, der das Sekretariat direkt weckt. | 30 Minuten, siehe [pro/README.md](pro/README.md) |
+| **Pro** | **Eigene Mac-App „Sekretariat“** (auch am iPhone), dazu eine Ampel neben dem Chat und ein Sofort-Dienst, der das Sekretariat direkt weckt, sobald du in der App etwas eingibst. | 30 Minuten, siehe [Schritt 8](#schritt-8-optional-eigene-mac-app-sekretariat) |
 
 Du kannst mit Basis anfangen und später erweitern.
 
@@ -22,17 +24,18 @@ Du kannst mit Basis anfangen und später erweitern.
 - Ein **Ordner für deine Notizen**. Ein Obsidian-Vault ist schön, aber jeder Ordner geht.
 - Für Plus: ein **Gmail-Konto** und einen **Google-Kalender**, die du in Claude als Konnektoren verbindest.
 - Fürs Handy: die **Claude-App auf dem iPhone**, mit demselben Konto angemeldet.
+- Für die Mac-App (Pro): **Node.js** zum Bauen (kostenlos auf nodejs.org). Ob es schon da ist, prüft das Sekretariat selbst.
 
 ## Schritt 1: Herunterladen
 
-Lade diesen Ordner herunter und entpacke ihn, zum Beispiel nach `~/Downloads/sekretariat-vorlage`. Auf GitHub geht das über den grünen Knopf „Code“ und dann „Download ZIP“.
+Lade dieses Repo herunter: auf GitHub über den grünen Knopf „Code“ und dann „Download ZIP“. Entpackt liegt es meist als Ordner `claude-sekretariat-main` in deinen Downloads.
 
 ## Schritt 2: Einrichten mit install.sh
 
 Öffne das Programm Terminal und tippe:
 
 ```bash
-cd ~/Downloads/sekretariat-vorlage
+cd ~/Downloads/claude-sekretariat-main
 ```
 
 ```bash
@@ -46,7 +49,7 @@ Das Skript fragt:
 3. **Den Unterordner** für die Sekretariat-Dateien (Enter für „Sekretariat“).
 4. **Deine Erinnerungslisten** (Enter für „Arbeit“, „Ämter & Verträge“, „Gesundheit“, „Sonstiges“). Eigene Namen mit `|` trennen.
 5. Ob deine **anderen Claude-Sitzungen** dem Sekretariat Fristen melden sollen. Dann ergänzt es `~/.claude/CLAUDE.md` um einen kurzen Abschnitt.
-6. Ob es **Pro vorbereiten** soll. Das geht auch später.
+6. Ob es **Pro vorbereiten** soll, also die Mac-App, die Ampel und den Sofort-Dienst. Das geht auch später.
 
 Das Skript überschreibt nichts ungefragt. Vom Skill legt es vorher eine Sicherung an.
 
@@ -95,6 +98,28 @@ Damit du das Sekretariat auch unterwegs erreichst:
 3. Der Mac muss dafür an sein und die Claude-App offen.
 
 Tipp fürs iPhone: Du kannst Nachrichten diktieren. Das Sekretariat liest falsch erkannte Wörter wohlwollend.
+
+## Schritt 8 (optional): Eigene Mac-App „Sekretariat“
+
+Die Mac-App ist das Schaufenster deines Sekretariats. Du musst dafür keine Sitzung öffnen. Die App zeigt dir:
+
+- **Mappe:** was auf deine Entscheidung wartet, mit Antwortknöpfen
+- **Plan:** die nächsten Schritte für heute, je nach Tagesform
+- **Fristen und Termine** der nächsten 14 Tage auf einem Zeitstrahl, dazu deine Erinnerungen zum Abhaken
+- **Gespräch:** Frag das Sekretariat etwas, getippt oder eingesprochen. Die Antwort kommt nach kurzer Zeit direkt in die App.
+
+Die App gehört nur dir: Sie wird bei dir gebaut, mit deinem Namen und deinen Ordnern, und als privates Artefakt in deinem Claude-Konto veröffentlicht. Niemand sonst sieht sie.
+
+So bekommst du sie:
+
+1. Falls du bei `install.sh` Pro mit „n“ beantwortet hast: Starte `zsh install.sh` noch einmal und antworte bei Pro mit „j“. Deine Dateien bleiben dabei, wie sie sind.
+2. Schreib dem Sekretariat: **Richte Pro ein**
+3. Das Sekretariat baut die App, veröffentlicht sie und schickt dir den Link. Es startet auch den Sofort-Dienst, der die App mit deinen Erinnerungen und Terminen versorgt.
+4. Öffne den Link, erlaube die Rechte und klick auf **Installieren**. Ab dann ist „Sekretariat“ ein eigenes Programm auf deinem Mac.
+5. Für die Termine drückst du in der App einmal **Kalender freigeben** und klickst im Dialog von macOS auf „Erlauben“.
+6. Am iPhone öffnest du denselben Link in der Claude-App. Was du dort eingibst, gibt die Mac-App ans Sekretariat weiter.
+
+Jede Eingabe in der App weckt das Sekretariat einmal und kostet damit ein wenig von deinem Limit. Alle Einzelheiten stehen in [pro/README.md](pro/README.md).
 
 ## Verbrauch
 
@@ -145,7 +170,9 @@ skill/erinnerung.js        Apple-Erinnerungen lesen, anlegen, abhaken (EventKit)
 bote/bote.md               Prompt des stündlichen Boten (Stufe Plus)
 vorlagen/                  Dateivorlagen: Rücksprache, Wiedervorlage, Lernbuch, Arbeitsweise, Arbeitsplatz, Antworten
 vorlagen/CLAUDE-Abschnitt.md  Hinweis für deine anderen Sitzungen (kommt in ~/.claude/CLAUDE.md)
-pro/                       Ampel-Mod, Mac-App und Sofort-Dienst (Stufe Pro), Anleitung in pro/README.md
+pro/app/                   Mac-App „Sekretariat“: Quelltext, Build-Skript und Sofort-Dienst (Stufe Pro)
+pro/ampel/                 Ampel-Mod neben dem Chat (Stufe Pro)
+pro/README.md              Anleitung für Pro
 LICENSE                    GPL-3.0
 ```
 
