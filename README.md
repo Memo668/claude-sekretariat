@@ -146,6 +146,7 @@ bote/bote.md               Prompt des stündlichen Boten (Stufe Plus)
 vorlagen/                  Dateivorlagen: Rücksprache, Wiedervorlage, Lernbuch, Arbeitsweise, Arbeitsplatz, Antworten
 vorlagen/CLAUDE-Abschnitt.md  Hinweis für deine anderen Sitzungen (kommt in ~/.claude/CLAUDE.md)
 pro/                       Ampel-Mod, Mac-App und Sofort-Dienst (Stufe Pro), Anleitung in pro/README.md
+LICENSE                    GPL-3.0
 ```
 
 ## Entfernen
@@ -165,3 +166,7 @@ pro/                       Ampel-Mod, Mac-App und Sofort-Dienst (Stufe Pro), Anl
 | Der Bote meldet nichts | Läuft die Claude-App? Ist die Sitzung genau „Sekretariat“ benannt? In den geplanten Aufgaben einmal „Jetzt ausführen“. |
 | Gmail fehlt im Bericht | Den Gmail-Konnektor in den Einstellungen neu verbinden. |
 | Das iPhone erreicht das Sekretariat nicht | Mac an, Claude-App offen, Remote Control in der Sitzung an. |
+
+## Lizenz
+
+GPL-3.0, siehe [LICENSE](LICENSE). Du darfst die Vorlage frei nutzen, ändern und weitergeben. Gibst du eine veränderte Fassung weiter, dann bitte ebenfalls unter GPL-3.0 und mit Quelltext.
